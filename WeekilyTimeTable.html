@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Time Table</title>
+
+<style>
+  body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow-y: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  .Weekly{
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #27272a;
+    color: white;
+    padding-top: 40px;
+  }
+
+  h1{
+    margin-bottom: 20px;
+  }
+
+  .week{
+    width: 700px;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #52525b;
+  }
+
+  .week li{
+    list-style: none;
+    background: #3f3f46;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .week li:hover{
+    background: #6366f1;
+  }
+
+  .hover{
+    width: 700px;
+    min-height: 200px;
+    border-radius: 10px;
+    border: 1px solid #52525b;
+    padding: 15px;
+    margin-top: 50px;
+  }
+
+  .show div{
+    margin: 6px 0;
+    padding: 8px;
+    border-radius: 6px;
+  }
+  .row{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #3f3f46;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.time{
+  background: #6366f1;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.subject{
+  font-size: 15px;
+  font-weight: 500;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="Weekly">
+  <h1>Weekly Time Table</h1>
+  <ul id="week" class="week"></ul>
+
+  <div class="hover">
+    <h2>Hover a day to see subjects</h2>
+    <div class="show"></div>
+  </div>
+</div>
+
+<script>
+  const list = [
+    "Monday","Tuesday","Wednesday","Thursday",
+    "Friday","Saturday","Sunday"
+  ];
+
+const schedule = {
+  Monday: [
+    { subject: "Math", time: "9-10" },
+    { subject: "Chemistry", time: "10-11" },
+    { subject: "Physics", time: "11-12" },
+    { subject: "Hindi", time: "12-13" },
+    { subject: "English", time: "13-14" }
+  ],
+
+  Tuesday: [
+    { subject: "Biology", time: "9-10" },
+    { subject: "Math", time: "10-11" },
+    { subject: "English", time: "11-12" },
+    { subject: "Physics", time: "12-13" },
+    { subject: "Sports", time: "13-14" }
+  ],
+
+  Wednesday: [
+    { subject: "Chemistry", time: "9-10" },
+    { subject: "Math", time: "10-11" },
+    { subject: "Hindi", time: "11-12" },
+    { subject: "Computer", time: "12-13" },
+    { subject: "Physics", time: "13-14" }
+  ],
+
+  Thursday: [
+    { subject: "Math", time: "9-10" },
+    { subject: "Biology", time: "10-11" },
+    { subject: "English", time: "11-12" },
+    { subject: "Chemistry", time: "12-13" },
+    { subject: "Library", time: "13-14" }
+  ],
+
+  Friday: [
+    { subject: "Physics", time: "9-10" },
+    { subject: "Computer", time: "10-11" },
+    { subject: "Math", time: "11-12" },
+    { subject: "Hindi", time: "12-13" },
+    { subject: "Sports", time: "13-14" }
+  ],
+
+  Saturday: [
+    { subject: "Revision", time: "9-11" },
+    { subject: "Math", time: "11-12" },
+    { subject: "Science", time: "12-13" },
+    { subject: "Test", time: "13-15" }
+  ],
+
+  Sunday: [
+    { subject: "Holiday", time: "" }
+  ]
+};
+
+
+  const week = document.getElementById('week');
+  const show = document.querySelector('.show');
+
+  // create week days
+  week.innerHTML = list
+    .map(day => `<li>${day}</li>`)
+    .join("");
+
+  // hover event
+  document.querySelectorAll(".week li").forEach(li => {
+    li.addEventListener("mouseenter", () => {
+      const day = li.textContent;
+
+      show.innerHTML = `
+        <h3>${day} Subjects</h3>
+        ${schedule[day].map(sub => `
+            <div class="row">
+                <span class="time">${sub.time}</span>
+                <span class="subject">${sub.subject}</span>
+            </div>
+            `).join("")}
+
+      `;
+    });
+  });
+</script>
+
+</body>
+</html>
